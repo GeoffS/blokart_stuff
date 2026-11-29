@@ -9,6 +9,12 @@
 #define HORN_PIN 4
 #define LED_STRIP_PIN 5
 
+#define LED_ON 0
+#define LED_OFF 1
+
+#define HORN_ON 0
+#define HORN_OFF 1
+
 enum States {
     PowerOnBlink,
     Idle
@@ -64,14 +70,44 @@ void setup()
   // Wait for the debouncer to stabilize:
   delay(100);
 
-  if(debouncedButtonState == HIGH) currentState = PowerOnBlink;
+  if(debouncedButtonState == LOW) currentState = PowerOnBlink;
   else                             currentState = Idle;
 }
+
+// Locals for loop():
+long currentMilis = 0;
+long deltaMillis = 0; // Used by a couple of differrent states.
+
+// State-machine and states variables:
+long powerOnNextMillis = 0;
+bool powerOnBlinkLedState = LED_OFF;
+bool powerOnBlinkHornState = HORN_OFF;
+const long powerOnBlinkInterval_ms = 300;
 
 // the loop routine runs over and over again forever:
 void loop() 
 {
-  // Load the LED to reflect the button-state:
-  if(debouncedButtonState == HIGH) digitalWrite(13,  LOW);
-  else                             digitalWrite(13, HIGH);
+  currentMilis = millis();
+
+  // // Load the LED to reflect the button-state:
+  // if(debouncedButtonState == HIGH) digitalWrite(13,  LOW);
+  // else                             digitalWrite(13, HIGH);
+
+  switch (currentState) 
+  {
+    case Idle:
+    break;
+
+    case PowerOnBlink:
+      deltaMillis = currentMilis - powerOnNextMillis;
+      if(deltaMillis > powerOnBlinkInterval_ms)
+      {
+        digitalWrite(LED_STRIP_PIN, powerOnBlinkLedState);
+        digitalWrite(HORN_PIN, powerOnBlinkHornState);
+        powerOnBlinkLedState = (powerOnBlinkLedState == LED_ON) ? LED_OFF : LED_ON;
+        powerOnBlinkHornState = ((powerOnBlinkHornState) == HORN_ON) ? HORN_OFF : HORN_ON;
+        powerOnNextMillis = currentMilis;
+      }
+      break;
+  }
 }
