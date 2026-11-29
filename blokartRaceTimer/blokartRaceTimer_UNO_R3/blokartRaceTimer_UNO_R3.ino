@@ -5,9 +5,21 @@
 
 #include <TimerOne.h>
 
+#define ONE_BOARD_LED_PIN 13
+#define HORN_PIN 4
+#define LED_STRIP_PIN 5
+
+enum States {
+    PowerOnBlink,
+    Idle
+};
+
+States currentState = Idle;
+
 #define HIGH_BUTTON_STATE_ACCUMULATOR_VALUE 50
 #define LOW_BUTTON_STAT_ACCUMULATOR_VALUE 0
 
+// Initial States:
 int debouncedButtonState =          HIGH;
 int currentButtonStateAccumulator = HIGH_BUTTON_STATE_ACCUMULATOR_VALUE;
 
@@ -48,6 +60,12 @@ void setup()
   // Intialize a 1ms timer for button debounce.
   Timer1.initialize(1000); // Set interval in microseconds (1000 µs = 1 ms)
   Timer1.attachInterrupt(timerCallback);
+
+  // Wait for the debouncer to stabilize:
+  delay(100);
+
+  if(debouncedButtonState == HIGH) currentState = PowerOnBlink;
+  else                             currentState = Idle;
 }
 
 // the loop routine runs over and over again forever:
