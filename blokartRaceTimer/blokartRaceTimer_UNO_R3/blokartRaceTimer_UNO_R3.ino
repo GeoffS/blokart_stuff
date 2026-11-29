@@ -5,18 +5,24 @@
 
 #include <TimerOne.h>
 
+#define BUTTON_PIN 9
+
 #define ONE_BOARD_LED_PIN 13
 #define HORN_PIN 4
 #define LED_STRIP_PIN 5
 
-#define LED_ON 0
-#define LED_OFF 1
+#define ON_BOARD_LED_ON 1
+#define ON_BOARD_LED_OFF 0
+
+#define LED_STRIP_ON 1
+#define LED_STRIP_OFF 0
 
 #define HORN_ON 0
 #define HORN_OFF 1
 
 enum States {
-    PowerOnBlink,
+    PowerOnBlinkOn,
+    PowerOnBlinkOff,
     Idle
 };
 
@@ -33,11 +39,11 @@ void timerCallback()
 {
     // Update the currentButtonStateAccumulator based on the 
     // button pin's value:
-    if(digitalRead(9) == HIGH)
+    if(digitalRead(BUTTON_PIN) == HIGH)
     {
       currentButtonStateAccumulator++;
     }
-    else // digitalRead(9) == LOW
+    else // digitalRead(BUTTON_PIN) == LOW
     {
       currentButtonStateAccumulator--;
     }
@@ -58,8 +64,10 @@ void timerCallback()
 void setup() 
 {                
   // initialize the digital pin as an output.
-  pinMode(13, OUTPUT); //LED on UNO R3  
-  pinMode(9, INPUT_PULLUP);
+  pinMode(ONE_BOARD_LED_PIN, OUTPUT); //LED on UNO R3  
+  pinMode(LED_STRIP_PIN, OUTPUT); //LED on UNO R3  
+  pinMode(HORN_PIN, OUTPUT); //LED on UNO R3  
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
   // Serial.begin(9600);
   // Serial.println("Hello!");
 
@@ -70,8 +78,8 @@ void setup()
   // Wait for the debouncer to stabilize:
   delay(100);
 
-  if(debouncedButtonState == LOW) currentState = PowerOnBlink;
-  else                             currentState = Idle;
+  if(debouncedButtonState == LOW) currentState = PowerOnBlinkOn;
+  else                            currentState = Idle;
 }
 
 // Locals for loop():
@@ -80,9 +88,10 @@ long deltaMillis = 0; // Used by a couple of differrent states.
 
 // State-machine and states variables:
 long powerOnNextMillis = 0;
-bool powerOnBlinkLedState = LED_OFF;
+bool powerOnBlinkLedState = LED_STRIP_OFF;
 bool powerOnBlinkHornState = HORN_OFF;
-const long powerOnBlinkInterval_ms = 300;
+const long powerOnBlinkTime_ON_ms = 100;
+const long powerOnBlinkTime_OFF_ms = 500;
 
 // the loop routine runs over and over again forever:
 void loop() 
@@ -98,15 +107,25 @@ void loop()
     case Idle:
     break;
 
-    case PowerOnBlink:
+    case PowerOnBlinkOn:
+      digitalWrite(LED_BUILTIN, ON_BOARD_LED_ON);  // DEBUG
       deltaMillis = currentMilis - powerOnNextMillis;
-      if(deltaMillis > powerOnBlinkInterval_ms)
+      if(deltaMillis > 0)
       {
-        digitalWrite(LED_STRIP_PIN, powerOnBlinkLedState);
-        // digitalWrite(HORN_PIN, powerOnBlinkHornState);
-        powerOnBlinkLedState = (powerOnBlinkLedState == LED_ON) ? LED_OFF : LED_ON;
-        // powerOnBlinkHornState = ((powerOnBlinkHornState) == HORN_ON) ? HORN_OFF : HORN_ON;
-        powerOnNextMillis = currentMilis;
+        digitalWrite(LED_STRIP_PIN, LED_STRIP_ON);
+        powerOnNextMillis = currentMilis + powerOnBlinkTime_ON_ms;
+        currentState = PowerOnBlinkOff;
+      }
+      break;
+
+    case PowerOnBlinkOff:
+    digitalWrite(LED_BUILTIN, ON_BOARD_LED_OFF); // DEBUG
+      deltaMillis = currentMilis - powerOnNextMillis;
+      if(deltaMillis > 0)
+      {
+        digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
+        powerOnNextMillis = currentMilis + powerOnBlinkTime_OFF_ms;
+        currentState = PowerOnBlinkOn;
       }
       break;
   }
