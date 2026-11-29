@@ -42,8 +42,8 @@ void setup()
   // initialize the digital pin as an output.
   pinMode(13, OUTPUT); //LED on UNO R3  
   pinMode(9, INPUT_PULLUP);
-  Serial.begin(9600);
-  Serial.println("Hello!");
+  // Serial.begin(9600);
+  // Serial.println("Hello!");
 
   // Intialize a 1ms timer for button debounce.
   Timer1.initialize(1000); // Set interval in microseconds (1000 µs = 1 ms)
