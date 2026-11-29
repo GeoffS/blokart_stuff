@@ -103,9 +103,9 @@ void loop()
       if(deltaMillis > powerOnBlinkInterval_ms)
       {
         digitalWrite(LED_STRIP_PIN, powerOnBlinkLedState);
-        digitalWrite(HORN_PIN, powerOnBlinkHornState);
+        // digitalWrite(HORN_PIN, powerOnBlinkHornState);
         powerOnBlinkLedState = (powerOnBlinkLedState == LED_ON) ? LED_OFF : LED_ON;
-        powerOnBlinkHornState = ((powerOnBlinkHornState) == HORN_ON) ? HORN_OFF : HORN_ON;
+        // powerOnBlinkHornState = ((powerOnBlinkHornState) == HORN_ON) ? HORN_OFF : HORN_ON;
         powerOnNextMillis = currentMilis;
       }
       break;
