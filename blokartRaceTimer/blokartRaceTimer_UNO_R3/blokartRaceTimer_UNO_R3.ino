@@ -119,7 +119,7 @@ void loop()
       break;
 
     case PowerOnBlinkOff:
-    digitalWrite(LED_BUILTIN, ON_BOARD_LED_OFF); // DEBUG
+      digitalWrite(LED_BUILTIN, ON_BOARD_LED_OFF); // DEBUG
       deltaMillis = currentMilis - powerOnNextMillis;
       if(deltaMillis > 0)
       {
