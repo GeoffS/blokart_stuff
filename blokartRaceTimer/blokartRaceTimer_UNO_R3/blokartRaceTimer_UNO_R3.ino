@@ -74,8 +74,8 @@ void setup()
   // Wait for the debouncer to stabilize:
   delay(100);
 
-  if(buttonPressed) digitalWrite(ONE_BOARD_LED_PIN, HIGH);
-  else              digitalWrite(ONE_BOARD_LED_PIN, LOW);
+  // if(buttonPressed) digitalWrite(ONE_BOARD_LED_PIN, HIGH);
+  // else              digitalWrite(ONE_BOARD_LED_PIN, LOW);
 
   if(buttonPressed) currentState = &Idle_Flash_Off_Wait_for_Button_Release;
   else              currentState = &Ide_Wait_for_Button_Release;
@@ -90,8 +90,8 @@ void loop()
 {
   currentMilis = millis();
 
-  if(buttonPressed) digitalWrite(ONE_BOARD_LED_PIN, HIGH);
-  else              digitalWrite(ONE_BOARD_LED_PIN, LOW);
+  // if(buttonPressed) digitalWrite(ONE_BOARD_LED_PIN, HIGH);
+  // else              digitalWrite(ONE_BOARD_LED_PIN, LOW);
 
   if(currentMilis >= nextMillis) {
     // Set the LED strip:
@@ -107,32 +107,4 @@ void loop()
     if(buttonPressed) currentState = currentState->nextButtonPressed;
     else              currentState = currentState->nextButtonReleased;
   };
-
-  // switch (currentState) 
-  // {
-  //   case Idle:
-  //   break;
-
-  //   case PowerOnBlinkOn:
-  //     digitalWrite(LED_BUILTIN, ON_BOARD_LED_ON);  // DEBUG
-  //     deltaMillis = currentMilis - powerOnNextMillis;
-  //     if(deltaMillis > 0)
-  //     {
-  //       digitalWrite(LED_STRIP_PIN, LED_STRIP_ON);
-  //       powerOnNextMillis = currentMilis + powerOnBlinkTime_ON_ms;
-  //       currentState = PowerOnBlinkOff;
-  //     }
-  //     break;
-
-  //   case PowerOnBlinkOff:
-  //     digitalWrite(LED_BUILTIN, ON_BOARD_LED_OFF); // DEBUG
-  //     deltaMillis = currentMilis - powerOnNextMillis;
-  //     if(deltaMillis > 0)
-  //     {
-  //       digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
-  //       powerOnNextMillis = currentMilis + powerOnBlinkTime_OFF_ms;
-  //       currentState = PowerOnBlinkOn;
-  //     }
-  //     break;
-  // }
 }
