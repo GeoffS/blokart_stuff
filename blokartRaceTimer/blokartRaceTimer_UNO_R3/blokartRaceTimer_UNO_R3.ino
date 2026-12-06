@@ -97,6 +97,9 @@ void loop()
   // else              digitalWrite(ONE_BOARD_LED_PIN, LOW);
 
   if(currentMilis >= nextMillis) {
+    // Check the switches (or whatever):
+    currentState->updateFunction();
+    
     // Set the LED strip:
     if(currentState->ledOn) digitalWrite(LED_STRIP_PIN, LED_STRIP_ON);
     else                    digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);

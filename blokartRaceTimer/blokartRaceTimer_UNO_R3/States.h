@@ -12,12 +12,16 @@ void setTwoMinuteDialup(void);
 void setFiveMinuteRace(void);
 void setEightMinuteRace(void);
 
+void doNothing(void);
+void checkSwitches(void);
+
 typedef struct State {
   struct State *nextButtonPressed;
   struct State *nextButtonReleased;
   long delay_ms;
   bool ledOn;
   bool hornOn;
+  void (*updateFunction)(void);
 } State;
 
 extern State Ide_Wait_for_Button_Release;
