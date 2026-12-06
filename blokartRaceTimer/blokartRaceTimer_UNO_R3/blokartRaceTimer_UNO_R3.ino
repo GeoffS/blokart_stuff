@@ -7,11 +7,14 @@
 
 #include "States.h"
 
-#define BUTTON_PIN 9
+constexpr uint8_t HORN_PIN = 4;
+constexpr uint8_t LED_STRIP_PIN = 5;
+constexpr uint8_t FRONT_PANEL_LED_PIN = 6; // Unused at present
+constexpr uint8_t RACE_SWITCH_PIN = 7;
+constexpr uint8_t DIALUP_SWITCH_PIN = 8;
+constexpr uint8_t BUTTON_PIN = 9;
 
-#define ONE_BOARD_LED_PIN 13
-#define HORN_PIN 4
-#define LED_STRIP_PIN 5
+constexpr uint8_t ONE_BOARD_LED_PIN = 13;
 
 #define ON_BOARD_LED_ON HIGH
 #define ON_BOARD_LED_OFF LOW
