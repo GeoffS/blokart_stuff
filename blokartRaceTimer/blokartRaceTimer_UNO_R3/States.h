@@ -10,8 +10,10 @@ typedef struct State {
 
 extern State Ide_Wait_for_Button_Release;
 extern State Idle;
+extern State Idle_Flash_Off_Wait_for_Button_Release;
 extern State Idle_Flash_On;
 extern State Idle_Flash_Off;
+extern State Pre_Start_Delay_Wait_for_Button_Release;
 extern State Pre_Start_Delay;
 extern State Pre_Start_Horn_5_On;
 extern State Pre_Start_Horn_5_Off;
@@ -54,23 +56,37 @@ State Ide_Wait_for_Button_Release = {
   .hornOn = false
 };
 State Idle = {
-  .nextButtonPressed = &Pre_Start_Delay,
+  .nextButtonPressed = &Pre_Start_Delay_Wait_for_Button_Release,
   .nextButtonReleased = &Idle,
   .delay_ms = 0,
   .ledOn = false,
   .hornOn = false
 };
+State Idle_Flash_Off_Wait_for_Button_Release = {
+  .nextButtonPressed = &Idle_Flash_Off_Wait_for_Button_Release,
+  .nextButtonReleased = &Idle_Flash_On,
+  .delay_ms = 0,
+  .ledOn = false,
+  .hornOn = false
+};
 State Idle_Flash_On = {
-  .nextButtonPressed = &Pre_Start_Delay,
+  .nextButtonPressed = &Pre_Start_Delay_Wait_for_Button_Release,
   .nextButtonReleased = &Idle_Flash_Off,
   .delay_ms = 100,
   .ledOn = true,
   .hornOn = false
 };
 State Idle_Flash_Off = {
-  .nextButtonPressed = &Pre_Start_Delay,
+  .nextButtonPressed = &Pre_Start_Delay_Wait_for_Button_Release,
   .nextButtonReleased = &Idle_Flash_On,
   .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = false
+};
+State Pre_Start_Delay_Wait_for_Button_Release = {
+  .nextButtonPressed = &Pre_Start_Delay_Wait_for_Button_Release,
+  .nextButtonReleased = &Pre_Start_Delay,
+  .delay_ms = 0,
   .ledOn = false,
   .hornOn = false
 };

@@ -13,133 +13,126 @@
 #define HORN_PIN 4
 #define LED_STRIP_PIN 5
 
-#define ON_BOARD_LED_ON 1
-#define ON_BOARD_LED_OFF 0
+#define ON_BOARD_LED_ON HIGH
+#define ON_BOARD_LED_OFF LOW
 
-#define LED_STRIP_ON 1
-#define LED_STRIP_OFF 0
+#define LED_STRIP_ON HIGH
+#define LED_STRIP_OFF LOW
 
-#define HORN_ON 0
-#define HORN_OFF 1
+#define HORN_ON HIGH
+#define HORN_OFF LOW
 
-// enum States {
-//     PowerOnBlinkOn,
-//     PowerOnBlinkOff,
-//     Idle
-// };
+State *currentState = &Idle;
 
-// typedef struct State {
-//   struct State *nextButtonPressed;
-//   struct State *nextButtonReleased;
-//   long delay_ms;
+#define HIGH_BUTTON_STATE_ACCUMULATOR_VALUE 50
+#define LOW_BUTTON_STAT_ACCUMULATOR_VALUE 0
 
-// } State;
+// Initial States:
+bool buttonPressed = false;
+int currentButtonStateAccumulator = HIGH_BUTTON_STATE_ACCUMULATOR_VALUE;
 
-// State Idle = {};
+void timerCallback() 
+{
+    // Update the currentButtonStateAccumulator based on the 
+    // button pin's value:
+    if(digitalRead(BUTTON_PIN) == LOW)
+    {
+      currentButtonStateAccumulator++;
+    }
+    else // digitalRead(BUTTON_PIN) == HIGH
+    {
+      currentButtonStateAccumulator--;
+    }
 
-// typedef struct State { struct State *x; } State;
-
-// State *currentState = &Idle;
-
-// #define HIGH_BUTTON_STATE_ACCUMULATOR_VALUE 50
-// #define LOW_BUTTON_STAT_ACCUMULATOR_VALUE 0
-
-// // Initial States:
-// int debouncedButtonState =          HIGH;
-// int currentButtonStateAccumulator = HIGH_BUTTON_STATE_ACCUMULATOR_VALUE;
-
-// void timerCallback() 
-// {
-//     // Update the currentButtonStateAccumulator based on the 
-//     // button pin's value:
-//     if(digitalRead(BUTTON_PIN) == HIGH)
-//     {
-//       currentButtonStateAccumulator++;
-//     }
-//     else // digitalRead(BUTTON_PIN) == LOW
-//     {
-//       currentButtonStateAccumulator--;
-//     }
-
-//     // Check to see if the currentButtonStateAccumulator has reached either threhold:
-//     if(currentButtonStateAccumulator >= HIGH_BUTTON_STATE_ACCUMULATOR_VALUE)
-//     {
-//       currentButtonStateAccumulator = HIGH_BUTTON_STATE_ACCUMULATOR_VALUE;
-//       debouncedButtonState = HIGH;
-//     }
-//     else if(currentButtonStateAccumulator <= LOW_BUTTON_STAT_ACCUMULATOR_VALUE)
-//     {
-//       currentButtonStateAccumulator = LOW_BUTTON_STAT_ACCUMULATOR_VALUE;
-//       debouncedButtonState = LOW;
-//     }
-// }
+    // Check to see if the currentButtonStateAccumulator has reached either threhold:
+    if(currentButtonStateAccumulator >= HIGH_BUTTON_STATE_ACCUMULATOR_VALUE)
+    {
+      currentButtonStateAccumulator = HIGH_BUTTON_STATE_ACCUMULATOR_VALUE;
+      buttonPressed = true;
+    }
+    else if(currentButtonStateAccumulator <= LOW_BUTTON_STAT_ACCUMULATOR_VALUE)
+    {
+      currentButtonStateAccumulator = LOW_BUTTON_STAT_ACCUMULATOR_VALUE;
+      buttonPressed = false;
+    }
+}
 
 void setup() 
 {                
-//   // initialize the digital pin as an output.
-//   pinMode(ONE_BOARD_LED_PIN, OUTPUT); //LED on UNO R3  
-//   pinMode(LED_STRIP_PIN, OUTPUT); //LED on UNO R3  
-//   pinMode(HORN_PIN, OUTPUT); //LED on UNO R3  
-//   pinMode(BUTTON_PIN, INPUT_PULLUP);
-//   // Serial.begin(9600);
-//   // Serial.println("Hello!");
+  // initialize the digital pin as an output.
+  pinMode(ONE_BOARD_LED_PIN, OUTPUT); //LED on UNO R3  
+  pinMode(LED_STRIP_PIN, OUTPUT); //LED on UNO R3  
+  pinMode(HORN_PIN, OUTPUT); //LED on UNO R3  
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  // Serial.begin(9600);
+  // Serial.println("Hello!");
 
-//   // Intialize a 1ms timer for button debounce.
-//   Timer1.initialize(1000); // Set interval in microseconds (1000 µs = 1 ms)
-//   Timer1.attachInterrupt(timerCallback);
+  // Intialize a 1ms timer for button debounce.
+  Timer1.initialize(1000); // Set interval in microseconds (1000 µs = 1 ms)
+  Timer1.attachInterrupt(timerCallback);
 
-//   // Wait for the debouncer to stabilize:
-//   delay(100);
+  // Wait for the debouncer to stabilize:
+  delay(100);
 
-//   if(debouncedButtonState == LOW) currentState = PowerOnBlinkOn;
-//   else                            currentState = Idle;
+  if(buttonPressed) digitalWrite(ONE_BOARD_LED_PIN, HIGH);
+  else              digitalWrite(ONE_BOARD_LED_PIN, LOW);
+
+  if(buttonPressed) currentState = &Idle_Flash_Off_Wait_for_Button_Release;
+  else              currentState = &Ide_Wait_for_Button_Release;
 }
 
-// // Locals for loop():
-// long currentMilis = 0;
-// long deltaMillis = 0; // Used by a couple of differrent states.
+// Locals for loop():
+long currentMilis = 0;
+long nextMillis = 0;
 
-// // State-machine and states variables:
-// long powerOnNextMillis = 0;
-// bool powerOnBlinkLedState = LED_STRIP_OFF;
-// bool powerOnBlinkHornState = HORN_OFF;
-// const long powerOnBlinkTime_ON_ms = 100;
-// const long powerOnBlinkTime_OFF_ms = 500;
-
-// the loop routine runs over and over again forever:
+// The loop routine runs over and over again forever:
 void loop() 
 {
-//   currentMilis = millis();
+  currentMilis = millis();
 
-//   // // Load the LED to reflect the button-state:
-//   // if(debouncedButtonState == HIGH) digitalWrite(13,  LOW);
-//   // else                             digitalWrite(13, HIGH);
+  if(buttonPressed) digitalWrite(ONE_BOARD_LED_PIN, HIGH);
+  else              digitalWrite(ONE_BOARD_LED_PIN, LOW);
 
-//   switch (currentState) 
-//   {
-//     case Idle:
-//     break;
+  if(currentMilis >= nextMillis) {
+    // Set the LED strip:
+    if(currentState->ledOn) digitalWrite(LED_STRIP_PIN, LED_STRIP_ON);
+    else                    digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
 
-//     case PowerOnBlinkOn:
-//       digitalWrite(LED_BUILTIN, ON_BOARD_LED_ON);  // DEBUG
-//       deltaMillis = currentMilis - powerOnNextMillis;
-//       if(deltaMillis > 0)
-//       {
-//         digitalWrite(LED_STRIP_PIN, LED_STRIP_ON);
-//         powerOnNextMillis = currentMilis + powerOnBlinkTime_ON_ms;
-//         currentState = PowerOnBlinkOff;
-//       }
-//       break;
+    // Set the Horn:
+    if(currentState->hornOn) digitalWrite(HORN_PIN, HORN_ON);
+    else                     digitalWrite(HORN_PIN, HORN_OFF);
 
-//     case PowerOnBlinkOff:
-//       digitalWrite(LED_BUILTIN, ON_BOARD_LED_OFF); // DEBUG
-//       deltaMillis = currentMilis - powerOnNextMillis;
-//       if(deltaMillis > 0)
-//       {
-//         digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
-//         powerOnNextMillis = currentMilis + powerOnBlinkTime_OFF_ms;
-//         currentState = PowerOnBlinkOn;
-//       }
-//       break;
-//   }
+    // Set the next state:
+    nextMillis = currentMilis + currentState->delay_ms;
+    if(buttonPressed) currentState = currentState->nextButtonPressed;
+    else              currentState = currentState->nextButtonReleased;
+  };
+
+  // switch (currentState) 
+  // {
+  //   case Idle:
+  //   break;
+
+  //   case PowerOnBlinkOn:
+  //     digitalWrite(LED_BUILTIN, ON_BOARD_LED_ON);  // DEBUG
+  //     deltaMillis = currentMilis - powerOnNextMillis;
+  //     if(deltaMillis > 0)
+  //     {
+  //       digitalWrite(LED_STRIP_PIN, LED_STRIP_ON);
+  //       powerOnNextMillis = currentMilis + powerOnBlinkTime_ON_ms;
+  //       currentState = PowerOnBlinkOff;
+  //     }
+  //     break;
+
+  //   case PowerOnBlinkOff:
+  //     digitalWrite(LED_BUILTIN, ON_BOARD_LED_OFF); // DEBUG
+  //     deltaMillis = currentMilis - powerOnNextMillis;
+  //     if(deltaMillis > 0)
+  //     {
+  //       digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
+  //       powerOnNextMillis = currentMilis + powerOnBlinkTime_OFF_ms;
+  //       currentState = PowerOnBlinkOn;
+  //     }
+  //     break;
+  // }
 }
