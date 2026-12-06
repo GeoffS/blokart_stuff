@@ -48,263 +48,263 @@ extern State Post_Race_LEDs_On;
 extern State Post_Race_LEDs_Off;
 
 State Ide_Wait_for_Button_Release = {
-  &Ide_Wait_for_Button_Release,
-  &Idle,
-  0,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Idle,
+  .delay_ms = 0,
+  .ledOn = false,
+  .hornOn = false
 };
 State Idle = {
-  &Pre_Start_Delay,
-  &Idle,
-  0,
-  false,
-  false
+  .nextButtonPressed = &Pre_Start_Delay,
+  .nextButtonReleased = &Idle,
+  .delay_ms = 0,
+  .ledOn = false,
+  .hornOn = false
 };
 State Idle_Flash_On = {
-  &Pre_Start_Delay,
-  &Idle_Flash_Off,
-  100,
-  true,
-  false
+  .nextButtonPressed = &Pre_Start_Delay,
+  .nextButtonReleased = &Idle_Flash_Off,
+  .delay_ms = 100,
+  .ledOn = true,
+  .hornOn = false
 };
 State Idle_Flash_Off = {
-  &Pre_Start_Delay,
-  &Idle_Flash_On,
-  500,
-  false,
-  false
+  .nextButtonPressed = &Pre_Start_Delay,
+  .nextButtonReleased = &Idle_Flash_On,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = false
 };
 State Pre_Start_Delay = {
-  &Ide_Wait_for_Button_Release,
-  &Pre_Start_Horn_5_On,
-  15000,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Pre_Start_Horn_5_On,
+  .delay_ms = 15000,
+  .ledOn = false,
+  .hornOn = false
 };
 State Pre_Start_Horn_5_On = {
-  &Ide_Wait_for_Button_Release,
-  &Pre_Start_Horn_5_Off,
-  300,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Pre_Start_Horn_5_Off,
+  .delay_ms = 300,
+  .ledOn = false,
+  .hornOn = true
 };
 State Pre_Start_Horn_5_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Pre_Start_Horn_4_On,
-  700,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Pre_Start_Horn_4_On,
+  .delay_ms = 700,
+  .ledOn = false,
+  .hornOn = false
 };
 State Pre_Start_Horn_4_On = {
-  &Ide_Wait_for_Button_Release,
-  &Pre_Start_Horn_4_Off,
-  300,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Pre_Start_Horn_4_Off,
+  .delay_ms = 300,
+  .ledOn = false,
+  .hornOn = true
 };
 State Pre_Start_Horn_4_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Pre_Start_Horn_3_On,
-  700,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Pre_Start_Horn_3_On,
+  .delay_ms = 700,
+  .ledOn = false,
+  .hornOn = false
 };
 State Pre_Start_Horn_3_On = {
-  &Ide_Wait_for_Button_Release,
-  &Pre_Start_Horn_3_Off,
-  300,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Pre_Start_Horn_3_Off,
+  .delay_ms = 300,
+  .ledOn = false,
+  .hornOn = true
 };
 State Pre_Start_Horn_3_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Pre_Start_Horn_2_On,
-  700,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Pre_Start_Horn_2_On,
+  .delay_ms = 700,
+  .ledOn = false,
+  .hornOn = false
 };
 State Pre_Start_Horn_2_On = {
-  &Ide_Wait_for_Button_Release,
-  &Pre_Start_Horn_2_Off,
-  300,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Pre_Start_Horn_2_Off,
+  .delay_ms = 300,
+  .ledOn = false,
+  .hornOn = true
 };
 State Pre_Start_Horn_2_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Pre_Start_Horn_1_On,
-  700,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Pre_Start_Horn_1_On,
+  .delay_ms = 700,
+  .ledOn = false,
+  .hornOn = false
 };
 State Pre_Start_Horn_1_On = {
-  &Ide_Wait_for_Button_Release,
-  &Pre_Start_Horn_1_Off,
-  300,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Pre_Start_Horn_1_Off,
+  .delay_ms = 300,
+  .ledOn = false,
+  .hornOn = true
 };
 State Pre_Start_Horn_1_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Sequence_Horn_On,
-  700,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Sequence_Horn_On,
+  .delay_ms = 700,
+  .ledOn = false,
+  .hornOn = false
 };
 State Start_Sequence_Horn_On = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Sequence_Horn_Off,
-  1000,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Sequence_Horn_Off,
+  .delay_ms = 1000,
+  .ledOn = false,
+  .hornOn = true
 };
 State Start_Sequence_Horn_Off = {
-  &Ide_Wait_for_Button_Release,
-  &One_Minute_Horn_On,
-  59000,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &One_Minute_Horn_On,
+  .delay_ms = 59000,
+  .ledOn = false,
+  .hornOn = false
 };
 State One_Minute_Horn_On = {
-  &Ide_Wait_for_Button_Release,
-  &One_Minute_Horn_Off,
-  1000,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &One_Minute_Horn_Off,
+  .delay_ms = 1000,
+  .ledOn = false,
+  .hornOn = true
 };
 State One_Minute_Horn_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Thirty_Second_Horn_On,
-  29000,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Thirty_Second_Horn_On,
+  .delay_ms = 29000,
+  .ledOn = false,
+  .hornOn = false
 };
 State Thirty_Second_Horn_On = {
-  &Ide_Wait_for_Button_Release,
-  &Thirty_Second_Horn_Off,
-  1000,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Thirty_Second_Horn_Off,
+  .delay_ms = 1000,
+  .ledOn = false,
+  .hornOn = true
 };
 State Thirty_Second_Horn_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_5_On,
-  24000,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_5_On,
+  .delay_ms = 24000,
+  .ledOn = false,
+  .hornOn = false
 };
 State Start_Horn_5_On = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_5_Off,
-  500,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_5_Off,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = true
 };
 State Start_Horn_5_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_4_On,
-  500,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_4_On,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = false
 };
 State Start_Horn_4_On = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_4_Off,
-  500,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_4_Off,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = true
 };
 State Start_Horn_4_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_3_On,
-  500,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_3_On,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = false
 };
 State Start_Horn_3_On = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_3_Off,
-  500,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_3_Off,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = true
 };
 State Start_Horn_3_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_2_On,
-  500,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_2_On,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = false
 };
 State Start_Horn_2_On = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_2_Off,
-  500,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_2_Off,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = true
 };
 State Start_Horn_2_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_1_On,
-  500,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_1_On,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = false
 };
 State Start_Horn_1_On = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_1_Off,
-  500,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_1_Off,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = true
 };
 State Start_Horn_1_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_On,
-  500,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_On,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = false
 };
 State Start_Horn_On = {
-  &Ide_Wait_for_Button_Release,
-  &Start_Horn_Off,
-  1000,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Start_Horn_Off,
+  .delay_ms = 1000,
+  .ledOn = false,
+  .hornOn = true
 };
 State Start_Horn_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Race_End_Horn_On,
-  479000,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Race_End_Horn_On,
+  .delay_ms = 479000,
+  .ledOn = false,
+  .hornOn = false
 };
 State Race_End_Horn_On = {
-  &Ide_Wait_for_Button_Release,
-  &Race_End_Horn_Off,
-  2000,
-  false,
-  true
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Race_End_Horn_Off,
+  .delay_ms = 2000,
+  .ledOn = false,
+  .hornOn = true
 };
 State Race_End_Horn_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Post_Race_LEDs_On,
-  0,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Post_Race_LEDs_On,
+  .delay_ms = 0,
+  .ledOn = false,
+  .hornOn = false
 };
 State Post_Race_LEDs_On = {
-  &Ide_Wait_for_Button_Release,
-  &Post_Race_LEDs_Off,
-  100,
-  true,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Post_Race_LEDs_Off,
+  .delay_ms = 100,
+  .ledOn = true,
+  .hornOn = false
 };
 State Post_Race_LEDs_Off = {
-  &Ide_Wait_for_Button_Release,
-  &Post_Race_LEDs_On,
-  500,
-  false,
-  false
+  .nextButtonPressed = &Ide_Wait_for_Button_Release,
+  .nextButtonReleased = &Post_Race_LEDs_On,
+  .delay_ms = 500,
+  .ledOn = false,
+  .hornOn = false
 };
 
 #endif
