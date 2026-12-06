@@ -1,6 +1,6 @@
 // Copyright 2026 - Geoff Sobering - All Rights Reserved
 // Licensed under the GNU GENERAL PUBLIC LICENSE, Version 3
-// SPDX-FileCopyrightText: 2026 Geoff SObering
+// SPDX-FileCopyrightText: 2026 Geoff Sobering
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <TimerOne.h>
