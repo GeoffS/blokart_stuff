@@ -1,5 +1,10 @@
 #pragma once
 
+void setOneMinuteDialup(void);
+void setTwoMinuteDialup(void);
+void setFiveMinuteRace(void);
+void setEightMinuteRace(void);
+
 typedef struct State {
   struct State *nextButtonPressed;
   struct State *nextButtonReleased;
