@@ -6,24 +6,7 @@
 #include <TimerOne.h>
 
 #include "States.h"
-
-constexpr uint8_t HORN_PIN = 4;
-constexpr uint8_t LED_STRIP_PIN = 5;
-constexpr uint8_t FRONT_PANEL_LED_PIN = 6; // Unused at present
-constexpr uint8_t RACE_SWITCH_PIN = 7;
-constexpr uint8_t DIALUP_SWITCH_PIN = 8;
-constexpr uint8_t BUTTON_PIN = 9;
-
-constexpr uint8_t ONE_BOARD_LED_PIN = 13;
-
-#define ON_BOARD_LED_ON HIGH
-#define ON_BOARD_LED_OFF LOW
-
-#define LED_STRIP_ON HIGH
-#define LED_STRIP_OFF LOW
-
-#define HORN_ON HIGH
-#define HORN_OFF LOW
+#include "Constants.h"
 
 State *currentState = &Idle;
 
@@ -99,7 +82,7 @@ void loop()
   if(currentMilis >= nextMillis) {
     // Check the switches (or whatever):
     currentState->updateFunction();
-    
+
     // Set the LED strip:
     if(currentState->ledOn) digitalWrite(LED_STRIP_PIN, LED_STRIP_ON);
     else                    digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
