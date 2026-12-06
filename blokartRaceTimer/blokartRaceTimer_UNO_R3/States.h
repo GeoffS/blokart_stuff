@@ -1,5 +1,4 @@
-#ifndef STATES_H
-#define STATES_H
+#pragma once
 
 typedef struct State {
   struct State *nextButtonPressed;
@@ -306,5 +305,3 @@ State Post_Race_LEDs_Off = {
   .ledOn = false,
   .hornOn = false
 };
-
-#endif
