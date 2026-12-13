@@ -3,8 +3,8 @@
 // SPDX-FileCopyrightText: 2026 Geoff Sobering
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "States.h"
-#include "Constants.h"
+#include "States.hpp"
+#include "Constants.hpp"
 
 // extern State Ide_Wait_for_Button_Release;
 // extern State Idle;
@@ -47,6 +47,7 @@
 // extern State Post_Race_LEDs_Off;
 
 void doNothing(void) {}
+void checkSwitches(void); 
 
 State Ide_Wait_for_Button_Release = {
   .nextButtonPressed = &Ide_Wait_for_Button_Release,
@@ -94,7 +95,7 @@ State Pre_Start_Delay_Wait_for_Button_Release = {
   .delay_ms = 0,
   .ledOn = false,
   .hornOn = false,
-  .updateFunction = doNothing
+  .updateFunction = checkSwitches
 };
 State Pre_Start_Delay = {
   .nextButtonPressed = &Ide_Wait_for_Button_Release,
@@ -362,11 +363,13 @@ State Post_Race_LEDs_Off = {
 };
 
 void setOneMinuteDialup(void) {
-
+  Start_Sequence_Horn_Off.delay_ms = 30000 - Start_Sequence_Horn_On.delay_ms;
+  Start_Sequence_Horn_Off.nextButtonReleased = &Thirty_Second_Horn_On;
 }
 
 void setTwoMinuteDialup(void) {
-
+  Start_Sequence_Horn_Off.delay_ms = 60000 - Start_Sequence_Horn_On.delay_ms; 
+  Start_Sequence_Horn_Off.nextButtonReleased = &One_Minute_Horn_On;
 }
 
 void setFiveMinuteRace(void) {
@@ -378,5 +381,5 @@ void setEightMinuteRace(void) {
 }
 
 void checkSwitches(void) {
-
+  setOneMinuteDialup();
 }

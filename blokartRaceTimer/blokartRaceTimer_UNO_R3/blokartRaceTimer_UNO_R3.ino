@@ -5,8 +5,8 @@
 
 #include <TimerOne.h>
 
-#include "States.h"
-#include "Constants.h"
+#include "States.hpp"
+#include "Constants.hpp"
 
 State *currentState = &Idle;
 
