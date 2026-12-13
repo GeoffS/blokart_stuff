@@ -3,6 +3,9 @@
 include <../../../OpenSCAD_Lib/MakeInclude.scad>
 use <../../../OpenSCAD_Lib/torus.scad>
 
+makeUsbB = false;
+makeMicroUsb = false;
+
 perimeterWidth = 0.4;
 
 // Arduino board dimensions:
@@ -75,7 +78,7 @@ corner2 = [backEdge+sideClearance, topEdge+sideClearance, 0];
 corner3 = [backEdge+sideClearance, -sideClearance, 0];
 corner4 = [-sideClearance, -sideClearance, 0];
 
-module itemModule()
+module itemModule(microUsb)
 {
   difference()
   {
@@ -95,8 +98,8 @@ module itemModule()
     //powerConnectorRound();
     powerConnectorSquare();
 
-    usbTypeAConnector();
-    //usbMicroConnector();
+    if(microUsb) usbMicroConnector();
+    else         usbTypeAConnector();
   }
 }
 
@@ -215,11 +218,13 @@ module clip(d=0)
 
 if(developmentRender)
 {
-	display() itemModule();
+	display() itemModule(microUsb=true);
+  display() translate([0, -80, 0]) itemModule(microUsb=false);
 }
 else
 {
-	itemModule();
+	if(makeUsbB) itemModule(microUsb=false);
+	if(makeMicroUsb) itemModule(microUsb=true);
 }
 
 firstLayerHeight = 0.2;
