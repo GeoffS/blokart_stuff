@@ -281,7 +281,7 @@ State Start_Horn_On = {
   .updateFunction = doNothing
 };
 State Start_Horn_Off = {
-  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsPressed = &Idle_Flash_Off_Wait_for_Button_Release,  //&Ide_Wait_for_Button_Release,
   .nextStateWhenButtonIsNotPressed = &Race_End_Horn_On,
   .delay_ms = 479000,
   .ledOn = false,
@@ -340,5 +340,6 @@ void setEightMinuteRace(void) {
 }
 
 void checkSwitches(void) {
-  setOneMinuteDialup();
+  if(digitalRead(DIALUP_SWITCH_PIN) == ONE_MINUTE_DIALUP_SWITCH_SETTING) setOneMinuteDialup();
+  else                                                                   setTwoMinuteDialup();
 }
