@@ -93,7 +93,7 @@ void loop()
 
     // Set the next state:
     nextMillis = currentMilis + currentState->delay_ms;
-    if(buttonPressed) currentState = currentState->nextButtonPressed;
-    else              currentState = currentState->nextButtonReleased;
+    if(buttonPressed) currentState = currentState->nextStateWhenButtonIsPressed;
+    else              currentState = currentState->nextStateWhenButtonIsNotPressed;
   };
 }

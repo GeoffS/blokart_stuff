@@ -16,8 +16,8 @@ void doNothing(void);
 void checkSwitches(void);
 
 typedef struct State {
-  struct State *nextButtonPressed;
-  struct State *nextButtonReleased;
+  struct State *nextStateWhenButtonIsPressed;
+  struct State *nextStateWhenButtonIsNotPressed;
   long delay_ms;
   bool ledOn;
   bool hornOn;

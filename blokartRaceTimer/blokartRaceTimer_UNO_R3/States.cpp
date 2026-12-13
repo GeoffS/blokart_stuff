@@ -50,312 +50,312 @@ void doNothing(void) {}
 void checkSwitches(void); 
 
 State Ide_Wait_for_Button_Release = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Idle,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Idle,
   .delay_ms = 0,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Idle = {
-  .nextButtonPressed = &Pre_Start_Delay_Wait_for_Button_Release,
-  .nextButtonReleased = &Idle,
+  .nextStateWhenButtonIsPressed = &Pre_Start_Delay_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Idle,
   .delay_ms = 0,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Idle_Flash_Off_Wait_for_Button_Release = {
-  .nextButtonPressed = &Idle_Flash_Off_Wait_for_Button_Release,
-  .nextButtonReleased = &Idle_Flash_On,
+  .nextStateWhenButtonIsPressed = &Idle_Flash_Off_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Idle_Flash_On,
   .delay_ms = 0,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Idle_Flash_On = {
-  .nextButtonPressed = &Pre_Start_Delay_Wait_for_Button_Release,
-  .nextButtonReleased = &Idle_Flash_Off,
+  .nextStateWhenButtonIsPressed = &Pre_Start_Delay_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Idle_Flash_Off,
   .delay_ms = 100,
   .ledOn = true,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Idle_Flash_Off = {
-  .nextButtonPressed = &Pre_Start_Delay_Wait_for_Button_Release,
-  .nextButtonReleased = &Idle_Flash_On,
+  .nextStateWhenButtonIsPressed = &Pre_Start_Delay_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Idle_Flash_On,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Pre_Start_Delay_Wait_for_Button_Release = {
-  .nextButtonPressed = &Pre_Start_Delay_Wait_for_Button_Release,
-  .nextButtonReleased = &Pre_Start_Delay,
+  .nextStateWhenButtonIsPressed = &Pre_Start_Delay_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Pre_Start_Delay,
   .delay_ms = 0,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = checkSwitches
 };
 State Pre_Start_Delay = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Pre_Start_Horn_5_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_5_On,
   .delay_ms = 15000,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Pre_Start_Horn_5_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Pre_Start_Horn_5_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_5_Off,
   .delay_ms = 300,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Pre_Start_Horn_5_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Pre_Start_Horn_4_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_4_On,
   .delay_ms = 700,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Pre_Start_Horn_4_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Pre_Start_Horn_4_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_4_Off,
   .delay_ms = 300,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Pre_Start_Horn_4_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Pre_Start_Horn_3_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_3_On,
   .delay_ms = 700,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Pre_Start_Horn_3_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Pre_Start_Horn_3_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_3_Off,
   .delay_ms = 300,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Pre_Start_Horn_3_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Pre_Start_Horn_2_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_2_On,
   .delay_ms = 700,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Pre_Start_Horn_2_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Pre_Start_Horn_2_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_2_Off,
   .delay_ms = 300,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Pre_Start_Horn_2_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Pre_Start_Horn_1_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_1_On,
   .delay_ms = 700,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Pre_Start_Horn_1_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Pre_Start_Horn_1_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_1_Off,
   .delay_ms = 300,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Pre_Start_Horn_1_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Sequence_Horn_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Sequence_Horn_On,
   .delay_ms = 700,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Start_Sequence_Horn_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Sequence_Horn_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Sequence_Horn_Off,
   .delay_ms = 1000,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Start_Sequence_Horn_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &One_Minute_Horn_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &One_Minute_Horn_On,
   .delay_ms = 59000,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State One_Minute_Horn_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &One_Minute_Horn_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &One_Minute_Horn_Off,
   .delay_ms = 1000,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State One_Minute_Horn_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Thirty_Second_Horn_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Thirty_Second_Horn_On,
   .delay_ms = 29000,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Thirty_Second_Horn_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Thirty_Second_Horn_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Thirty_Second_Horn_Off,
   .delay_ms = 1000,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Thirty_Second_Horn_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_5_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_5_On,
   .delay_ms = 24000,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Start_Horn_5_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_5_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_5_Off,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Start_Horn_5_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_4_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_4_On,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Start_Horn_4_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_4_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_4_Off,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Start_Horn_4_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_3_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_3_On,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Start_Horn_3_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_3_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_3_Off,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Start_Horn_3_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_2_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_2_On,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Start_Horn_2_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_2_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_2_Off,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Start_Horn_2_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_1_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_1_On,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Start_Horn_1_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_1_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_1_Off,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Start_Horn_1_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_On,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Start_Horn_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Start_Horn_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Start_Horn_Off,
   .delay_ms = 1000,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Start_Horn_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Race_End_Horn_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Race_End_Horn_On,
   .delay_ms = 479000,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Race_End_Horn_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Race_End_Horn_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Race_End_Horn_Off,
   .delay_ms = 2000,
   .ledOn = false,
   .hornOn = true,
   .updateFunction = doNothing
 };
 State Race_End_Horn_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Post_Race_LEDs_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Post_Race_LEDs_On,
   .delay_ms = 0,
   .ledOn = false,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Post_Race_LEDs_On = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Post_Race_LEDs_Off,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Post_Race_LEDs_Off,
   .delay_ms = 100,
   .ledOn = true,
   .hornOn = false,
   .updateFunction = doNothing
 };
 State Post_Race_LEDs_Off = {
-  .nextButtonPressed = &Ide_Wait_for_Button_Release,
-  .nextButtonReleased = &Post_Race_LEDs_On,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Post_Race_LEDs_On,
   .delay_ms = 500,
   .ledOn = false,
   .hornOn = false,
@@ -364,12 +364,12 @@ State Post_Race_LEDs_Off = {
 
 void setOneMinuteDialup(void) {
   Start_Sequence_Horn_Off.delay_ms = 30000 - Start_Sequence_Horn_On.delay_ms;
-  Start_Sequence_Horn_Off.nextButtonReleased = &Thirty_Second_Horn_On;
+  Start_Sequence_Horn_Off.nextStateWhenButtonIsNotPressed = &Thirty_Second_Horn_On;
 }
 
 void setTwoMinuteDialup(void) {
   Start_Sequence_Horn_Off.delay_ms = 60000 - Start_Sequence_Horn_On.delay_ms; 
-  Start_Sequence_Horn_Off.nextButtonReleased = &One_Minute_Horn_On;
+  Start_Sequence_Horn_Off.nextStateWhenButtonIsNotPressed = &One_Minute_Horn_On;
 }
 
 void setFiveMinuteRace(void) {
