@@ -14,6 +14,7 @@ void setEightMinuteRace(void);
 
 void doNothing(void);
 void checkSwitches(void);
+void handleReset(void);
 
 typedef struct State {
   struct State *nextStateWhenButtonIsPressed;

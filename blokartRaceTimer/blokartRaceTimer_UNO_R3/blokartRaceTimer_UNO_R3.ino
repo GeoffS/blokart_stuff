@@ -79,10 +79,23 @@ void loop()
   // if(buttonPressed) digitalWrite(ONE_BOARD_LED_PIN, HIGH);
   // else              digitalWrite(ONE_BOARD_LED_PIN, LOW);
 
-  if(currentMilis >= nextMillis) {
-    // Check the switches (or whatever):
-    currentState->updateFunction();
+  // Check the switches (or whatever):
+  // (this happens every loop() call)
+  currentState->updateFunction();
 
+  // Presssing the button always induces an action, so we want to check
+  // it every time through the loop.
+  if(buttonPressed) {
+    currentState = currentState->nextStateWhenButtonIsPressed;
+    nextMillis = 0;
+    digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
+    digitalWrite(HORN_PIN, HORN_OFF);
+#ifdef DEBUG_RESET
+    digitalWrite(ONE_BOARD_LED_PIN, HIGH);
+#endif
+
+  }
+  else if(currentMilis >= nextMillis) {
     // Set the LED strip:
     if(currentState->ledOn) digitalWrite(LED_STRIP_PIN, LED_STRIP_ON);
     else                    digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
@@ -93,7 +106,6 @@ void loop()
 
     // Set the next state:
     nextMillis = currentMilis + currentState->delay_ms;
-    if(buttonPressed) currentState = currentState->nextStateWhenButtonIsPressed;
-    else              currentState = currentState->nextStateWhenButtonIsNotPressed;
+    if(!buttonPressed) currentState = currentState->nextStateWhenButtonIsNotPressed;
   };
 }
