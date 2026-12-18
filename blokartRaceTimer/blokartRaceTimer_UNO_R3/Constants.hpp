@@ -7,8 +7,8 @@
 
 #include <Arduino.h>
 
-constexpr uint8_t HORN_PIN = 4;
-constexpr uint8_t LED_STRIP_PIN = 5;
+constexpr uint8_t HORN_PIN = A0;
+constexpr uint8_t LED_STRIP_PIN = A1;
 constexpr uint8_t FRONT_PANEL_LED_PIN = 6; // Unused at present
 constexpr uint8_t RACE_SWITCH_PIN = 7;
 constexpr uint8_t DIALUP_SWITCH_PIN = 8;
