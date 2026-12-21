@@ -9,10 +9,10 @@
 
 constexpr uint8_t HORN_PIN = A0;
 constexpr uint8_t LED_STRIP_PIN = A1;
-constexpr uint8_t FRONT_PANEL_LED_PIN = 6; // Unused at present
-constexpr uint8_t RACE_SWITCH_PIN = 7;
-constexpr uint8_t DIALUP_SWITCH_PIN = 8;
-constexpr uint8_t BUTTON_PIN = 9;
+constexpr uint8_t FRONT_PANEL_LED_PIN = 9; // Unused at present
+constexpr uint8_t RACE_SWITCH_PIN = 8;
+constexpr uint8_t DIALUP_SWITCH_PIN = 7;
+constexpr uint8_t BUTTON_PIN = 6;
 
 constexpr uint8_t ONE_BOARD_LED_PIN = 13;
 
