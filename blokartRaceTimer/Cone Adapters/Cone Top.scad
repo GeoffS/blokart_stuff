@@ -23,7 +23,7 @@ module itemModule() {
             for(a = [0, 120, 240]) {
                 dia = 20;
 				rotate([0,0,a]) translate([coneHoleID/2-dia/2+1, 0, totalZ]) mirror([0,0,1]) {
-					simpleChamferedCylinder(d=dia, h=totalZ-4, cz=dia/2.5);
+					simpleChamferedCylinder(d=dia, h=totalZ, cz=2.0);
 				}
             }
         }
