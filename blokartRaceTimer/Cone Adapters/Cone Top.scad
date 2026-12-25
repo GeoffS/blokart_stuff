@@ -21,8 +21,8 @@ module itemModule() {
             translate([0,0,coneInsideZ]) simpleChamferedCylinder(d=coneTopOD, h=aboveConeZ, cz=firstLayerHeight+6*layerHeight);
             // Friction numbs:
             for(a = [0, 120, 240]) {
-                dia = 15;
-				rotate([0,0,a]) translate([coneHoleID/2-dia/2+2, 0, totalZ]) mirror([0,0,1]) {
+                dia = 20;
+				rotate([0,0,a]) translate([coneHoleID/2-dia/2+1, 0, totalZ]) mirror([0,0,1]) {
 					simpleChamferedCylinder(d=dia, h=totalZ-4, cz=dia/2.5);
 				}
             }
