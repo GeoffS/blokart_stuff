@@ -19,6 +19,13 @@ module itemModule() {
             translate([0,0,coneInsideZ+nothing]) mirror([0,0,1]) simpleChamferedCylinder(d=coneHoleID, h=coneInsideZ+nothing, cz=1.5);
             // Above cone section:
             translate([0,0,coneInsideZ]) simpleChamferedCylinder(d=coneTopOD, h=aboveConeZ, cz=2);
+            // Friction numbs:
+            for(a = [0, 120, 240]) {
+                dia = 10;
+				rotate([0,0,a]) translate([coneHoleID/2-dia/2+1.5, 0, totalZ]) mirror([0,0,1]) {
+					simpleChamferedCylinder(d=dia, h=totalZ-6, cz=dia/2.5);
+				}
+            }
         }
         // Pipe hole:
         tcy([0,0,-10], d=pipeHoleDia, h=100);
