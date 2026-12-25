@@ -8,6 +8,7 @@ layerHeight = 0.2;
 pipeHoleDia = 33.7+2;
 
 baseZ = 10;
+extensionZ = 60;
 
 module itemModule()
 {
@@ -16,7 +17,7 @@ module itemModule()
 			// Base:
 			simpleChamferedCylinder(d=125, h=baseZ+nothing, cz=5);
 			// Extension:
-			simpleChamferedCylinder(d=75, h=60, cz=7);
+			simpleChamferedCylinder(d=75, h=extensionZ, cz=7);
 			// Base-to-extension chamfer:
 			b3eDia = 91;
 			translate([0,0,baseZ]) cylinder(d1=b3eDia, d2=0, h=b3eDia/2);
@@ -28,15 +29,17 @@ module itemModule()
 					tcy([0,0,baseZ], d=0.322*25.4+2, h=100);
 				}
 			}
-			//Pipe hole:
+			// Pipe hole:
 			tcy([0,0,-10], d=pipeHoleDia, h=100);
+			// Pipe entry chamfer:
+			translate([0,0,extensionZ-pipeHoleDia/2-5]) cylinder(d1=0, d2=50, h=25);
 	}
 	
 
 }
 
 module clip(d=0) {
-	//tc([-200, -400-d, -10], 400);
+	// tcu([-200, -400-d, -10], 400);
 }
 
 if(developmentRender) {
