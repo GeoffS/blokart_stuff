@@ -1,21 +1,30 @@
 include <../../../OpenSCAD_Lib/MakeInclude.scad>
 use <../../../OpenSCAD_Lib/torus.scad>
+use <../../../OpenSCAD_Lib/chamferedCylinders.scad>
 
 firstLayerHeight = 0.2;
 layerHeight = 0.2;
+
+pipeHoleDia = 33.7+2;
 
 module itemModule()
 {
 	difference() {
 		union() {
 			// Base:
-			cylinder(d1=125, d2=125-20, h=10);
+			cylinder(d1=125, d2=125-20, h=10+nothing);
+			// Extension:
+			simpleChamferedCylinder(d=65, h=60, cz=5);
 		}
 			// Mounting holes in base:
 			for(a = [0, 120, 240]) {
-				rotate([0,0,a]) tcy([42,0,-10], d=0.164*25.4+0.4, h=100);
+				rotate([0,0,a]) translate([42,0,0]) {
+					tcy([0,0,-10], d=0.164*25.4+0.4, h=100);
+					tcy([0,0,10], d=0.322*25.4+1, h=100);
+				}
 			}
-			tcy([0,0,-10], d=33.7+2, h=100);
+			//Pipe hole:
+			tcy([0,0,-10], d=pipeHoleDia, h=100);
 	}
 	
 
