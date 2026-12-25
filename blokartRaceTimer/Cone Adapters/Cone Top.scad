@@ -41,5 +41,5 @@ module clip(d=0) {
 if(developmentRender) {
 	display() itemModule();
 } else {
-	itemModule();
+	mirror([0,0,1]) itemModule();
 }
