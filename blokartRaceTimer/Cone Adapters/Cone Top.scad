@@ -1,5 +1,4 @@
 include <../../../OpenSCAD_Lib/MakeInclude.scad>
-use <../../../OpenSCAD_Lib/torus.scad>
 include <../../../OpenSCAD_Lib/chamferedCylinders.scad>
 
 firstLayerHeight = 0.2;
