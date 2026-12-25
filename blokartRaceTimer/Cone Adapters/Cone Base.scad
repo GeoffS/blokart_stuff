@@ -14,16 +14,16 @@ module itemModule()
 	difference() {
 		union() {
 			// Base:
-			cylinder(d1=125, d2=125-20, h=baseZ+nothing);
+			simpleChamferedCylinder(d=125, h=baseZ+nothing, cz=5);
 			// Extension:
-			simpleChamferedCylinder(d=70, h=60, cz=5);
+			simpleChamferedCylinder(d=75, h=60, cz=7);
 			// Base-to-extension chamfer:
-			b3eDia = 83;
+			b3eDia = 91;
 			translate([0,0,baseZ]) cylinder(d1=b3eDia, d2=0, h=b3eDia/2);
 		}
 			// Mounting holes in base:
 			for(a = [0, 120, 240]) {
-				rotate([0,0,a]) translate([42,0,0]) {
+				rotate([0,0,a]) translate([46,0,0]) {
 					tcy([0,0,-10], d=0.164*25.4+0.4, h=100);
 					tcy([0,0,baseZ], d=0.322*25.4+2, h=100);
 				}
