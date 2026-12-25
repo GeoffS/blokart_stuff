@@ -5,7 +5,7 @@ include <../../../OpenSCAD_Lib/chamferedCylinders.scad>
 firstLayerHeight = 0.2;
 layerHeight = 0.2;
 
-pipeHoleDia = 33.7+0.8;
+pipeHoleDia = 33.7+2;
 coneHoleID= 40.6 - 1;
 coneTopOD = 49;
 coneInsideZ = 35;
@@ -16,21 +16,21 @@ module itemModule() {
 	difference() {
 		union() {
             // Main body:
-            translate([0,0,coneInsideZ+nothing]) mirror([0,0,1]) simpleChamferedCylinder(d=coneHoleID, h=coneInsideZ+nothing, cz=1.5);
+            translate([0,0,coneInsideZ+nothing]) mirror([0,0,1]) simpleChamferedCylinder(d=coneHoleID, h=coneInsideZ+nothing, cz=1.0);
             // Above cone section:
-            translate([0,0,coneInsideZ]) simpleChamferedCylinder(d=coneTopOD, h=aboveConeZ, cz=2);
+            translate([0,0,coneInsideZ]) simpleChamferedCylinder(d=coneTopOD, h=aboveConeZ, cz=firstLayerHeight+6*layerHeight);
             // Friction numbs:
             for(a = [0, 120, 240]) {
-                dia = 10;
-				rotate([0,0,a]) translate([coneHoleID/2-dia/2+1.5, 0, totalZ]) mirror([0,0,1]) {
-					simpleChamferedCylinder(d=dia, h=totalZ-6, cz=dia/2.5);
+                dia = 15;
+				rotate([0,0,a]) translate([coneHoleID/2-dia/2+2, 0, totalZ]) mirror([0,0,1]) {
+					simpleChamferedCylinder(d=dia, h=totalZ-4, cz=dia/2.5);
 				}
             }
         }
         // Pipe hole:
         tcy([0,0,-10], d=pipeHoleDia, h=100);
         // Pipe entry chamfer:
-        translate([0,0,totalZ-pipeHoleDia/2-3]) cylinder(d1=0, d2=50, h=25);
+        translate([0,0,totalZ-pipeHoleDia/2-2.5]) cylinder(d1=0, d2=50, h=25);
     }
 }
 
