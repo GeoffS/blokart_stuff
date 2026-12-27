@@ -1,3 +1,4 @@
+#include "Arduino.h"
 // Copyright 2026 - Geoff Sobering - All Rights Reserved
 // Licensed under the GNU GENERAL PUBLIC LICENSE, Version 3
 // SPDX-FileCopyrightText: 2026 Geoff Sobering

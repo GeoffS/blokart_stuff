@@ -22,8 +22,8 @@ constexpr uint8_t ONE_BOARD_LED_PIN = 13;
 #define FIVE_MINUTE_RACE_SWITCH_SETTING HIGH
 #define EIGHT_MINUTE_RACE_SWITCH_SETTING LOW
 
-constexpr long FIVE_MINUTE_RACE_DURATION_MIN = 1; // Short race
-constexpr long EIGHT_MINUTE_RACE_DURATION_MIN = 2; // Long Race
+constexpr long FIVE_MINUTE_RACE_DURATION_MIN = 5; // Short race
+constexpr long EIGHT_MINUTE_RACE_DURATION_MIN = 8; // Long Race
 
 #define ON_BOARD_LED_ON HIGH
 #define ON_BOARD_LED_OFF LOW
