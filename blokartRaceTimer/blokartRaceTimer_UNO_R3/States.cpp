@@ -7,13 +7,13 @@
 #include "States.hpp"
 #include "Constants.hpp"
 
-State *nextStateIfResetIsRequested = &Idle_Flash_Off_Wait_for_Button_Release;
+// nextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
 
 void doNothing(void) {}
 
 State Ide_Wait_for_Button_Release = {
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
-  .nextStateWhenButtonIsNotPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = &Ide_Wait_for_Button_Release,
+  .nextStateWhenButtonIsNotPressed = &Idle,
   .delay_ms = 0,
   .ledOn = false,
   .hornOn = false,
@@ -21,7 +21,7 @@ State Ide_Wait_for_Button_Release = {
 };
 State Idle = {
   .nextStateWhenButtonIsPressed = &Pre_Start_Delay_Wait_for_Button_Release,
-  .nextStateWhenButtonIsNotPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsNotPressed = &Idle,
   .delay_ms = 0,
   .ledOn = false,
   .hornOn = false,
