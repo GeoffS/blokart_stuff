@@ -46,10 +46,11 @@ void timerCallback()
 void setup() 
 {                
   // initialize the digital pin as an output.
-  pinMode(ONE_BOARD_LED_PIN, OUTPUT); //LED on UNO R3  
-  pinMode(LED_STRIP_PIN, OUTPUT); //LED on UNO R3  
-  pinMode(HORN_PIN, OUTPUT); //LED on UNO R3  
-  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  pinMode(ONE_BOARD_LED_PIN, OUTPUT); // LED on UNO R3  
+  pinMode(LED_STRIP_PIN, OUTPUT); // MOSFET controlling the 12V LED strip.  
+  pinMode(HORN_PIN, OUTPUT); // MOSFET controlling the 12V horn.
+  pinMode(BUTTON_PIN, INPUT_PULLUP); // Start-Sequence/Reset button.
+  pinMode(FRONT_PANEL_LED_PIN, OUTPUT); // LED on the panel
   // Serial.begin(9600);
   // Serial.println("Hello!");
 
@@ -93,7 +94,6 @@ void loop()
 #ifdef DEBUG_RESET
     digitalWrite(ONE_BOARD_LED_PIN, HIGH);
 #endif
-
   }
   else if(currentMilis >= nextMillis) {
     // Set the LED strip:
