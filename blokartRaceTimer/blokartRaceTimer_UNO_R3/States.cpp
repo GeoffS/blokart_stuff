@@ -334,14 +334,17 @@ void setTwoMinuteDialup(void) {
 }
 
 void setFiveMinuteRace(void) {
-
+  Start_Horn_Off.delay_ms = (FIVE_MINUTE_RACE_DURATION_MIN * 60 * 1000) - Start_Horn_On.delay_ms;
 }
 
 void setEightMinuteRace(void) {
-
+  Start_Horn_Off.delay_ms = (EIGHT_MINUTE_RACE_DURATION_MIN * 60 * 1000) - Start_Horn_On.delay_ms;
 }
 
 void checkSwitches(void) {
   if(digitalRead(DIALUP_SWITCH_PIN) == ONE_MINUTE_DIALUP_SWITCH_SETTING) setOneMinuteDialup();
   else                                                                   setTwoMinuteDialup();
+  
+  if(digitalRead(RACE_SWITCH_PIN) == FIVE_MINUTE_RACE_SWITCH_SETTING) setFiveMinuteRace();
+  else                                                                setEightMinuteRace();
 }
