@@ -63,9 +63,6 @@ void setup()
   // Wait for the debouncer to stabilize:
   delay(100);
 
-  // if(buttonPressed) digitalWrite(ONE_BOARD_LED_PIN, HIGH);
-  // else              digitalWrite(ONE_BOARD_LED_PIN, LOW);
-
   if(buttonPressed) currentState = &Idle_Flash_Off_Wait_for_Button_Release;
   else              currentState = &Ide_Wait_for_Button_Release;
 }
@@ -78,9 +75,6 @@ long nextMillis = 0;
 void loop() 
 {
   currentMilis = millis();
-
-  // if(buttonPressed) digitalWrite(ONE_BOARD_LED_PIN, HIGH);
-  // else              digitalWrite(ONE_BOARD_LED_PIN, LOW);
 
   // Check the switches (or whatever):
   // (this happens every loop() call)
