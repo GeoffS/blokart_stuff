@@ -77,6 +77,11 @@ void setup()
   }
 
   currentState = nextStateIfResetIsRequested;
+
+  // Blink the front-panel LED on startup:
+  digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
+  delay(200);
+  digitalWrite(FRONT_PANEL_LED_PIN, LOW);
 }
 
 // Locals for loop():
@@ -89,6 +94,9 @@ void loop()
   if(currentState == &Idle) digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
   else                      digitalWrite(FRONT_PANEL_LED_PIN, LOW);
   
+  if(nextStateIfResetIsRequested == &Ide_Wait_for_Button_Release) digitalWrite(ONE_BOARD_LED_PIN, HIGH);
+  else                                                            digitalWrite(ONE_BOARD_LED_PIN, LOW);
+  
   currentMilis = millis();
 
   // Check the switches (or whatever):
@@ -99,9 +107,11 @@ void loop()
   // it every time through the loop.
   if(buttonPressed) {
     currentState = currentState->nextStateWhenButtonIsPressed;
-    nextMillis = 0;
+    nextMillis = 0; // No delay transition to next state.
     digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
     digitalWrite(HORN_PIN, HORN_OFF);
+    digitalWrite(ONE_BOARD_LED_PIN, LOW);
+    digitalWrite(FRONT_PANEL_LED_PIN, LOW);
   }
   else if(currentMilis >= nextMillis) {
     // Set the LED strip:
@@ -114,6 +124,6 @@ void loop()
 
     // Set the next state:
     nextMillis = currentMilis + currentState->delay_ms;
-    if(!buttonPressed) currentState = currentState->nextStateWhenButtonIsNotPressed;
+    currentState = currentState->nextStateWhenButtonIsNotPressed;
   };
 }
