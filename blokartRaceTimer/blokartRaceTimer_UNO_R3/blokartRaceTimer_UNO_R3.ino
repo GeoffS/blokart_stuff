@@ -70,10 +70,10 @@ void setup()
 
   if(buttonPressed) {
     nextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
-    digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
+    // digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
   } else {
      nextStateIfResetIsRequested = &Idle_Flash_Off_Wait_for_Button_Release;
-     digitalWrite(FRONT_PANEL_LED_PIN, LOW);
+    //  digitalWrite(FRONT_PANEL_LED_PIN, LOW);
   }
 
   currentState = nextStateIfResetIsRequested;
@@ -86,6 +86,9 @@ long nextMillis = 0;
 // The loop routine runs over and over again forever:
 void loop() 
 {
+  if(nextStateIfResetIsRequested == &Ide_Wait_for_Button_Release) digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
+  else                                                            digitalWrite(FRONT_PANEL_LED_PIN, LOW);
+  
   currentMilis = millis();
 
   // Check the switches (or whatever):
