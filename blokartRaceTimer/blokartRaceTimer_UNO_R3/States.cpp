@@ -8,6 +8,7 @@
 #include "Constants.hpp"
 
 // nextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
+State *nextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
 
 void doNothing(void) {}
 

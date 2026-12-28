@@ -63,11 +63,18 @@ void setup()
   // Wait for the debouncer to stabilize:
   delay(100);
 
-  if(buttonPressed) digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
-  else              digitalWrite(FRONT_PANEL_LED_PIN, LOW);
+  // if(buttonPressed) digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
+  // else              digitalWrite(FRONT_PANEL_LED_PIN, LOW);
 
-  if(buttonPressed) nextStateIfResetIsRequested = &Idle_Wait_for_Button_Release;
-  else              nextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
+  // nextStateIfResetIsRequested = &Idle_Flash_Off_Wait_for_Button_Release;
+
+  if(buttonPressed) {
+    nextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
+    digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
+  } else {
+     nextStateIfResetIsRequested = &Idle_Flash_Off_Wait_for_Button_Release;
+     digitalWrite(FRONT_PANEL_LED_PIN, LOW);
+  }
 
   currentState = nextStateIfResetIsRequested;
 }
