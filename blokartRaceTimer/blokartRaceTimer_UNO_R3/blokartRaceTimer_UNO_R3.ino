@@ -1,25 +1,31 @@
-// Copyright 2026 - Geoff SObering - All Rights Reserved
+// Copyright 2026 - Geoff Sobering - All Rights Reserved
 // Licensed under the GNU GENERAL PUBLIC LICENSE, Version 3
-// SPDX-FileCopyrightText: 2026 Geoff SObering
+// SPDX-FileCopyrightText: 2026 Geoff Sobering
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <TimerOne.h>
 
+#include "States.hpp"
+#include "Constants.hpp"
+
+State *currentState = &Idle;
+
 #define HIGH_BUTTON_STATE_ACCUMULATOR_VALUE 50
 #define LOW_BUTTON_STAT_ACCUMULATOR_VALUE 0
 
-int debouncedButtonState =          HIGH;
+// Initial States:
+bool buttonPressed = false;
 int currentButtonStateAccumulator = HIGH_BUTTON_STATE_ACCUMULATOR_VALUE;
 
 void timerCallback() 
 {
     // Update the currentButtonStateAccumulator based on the 
     // button pin's value:
-    if(digitalRead(9) == HIGH)
+    if(digitalRead(BUTTON_PIN) == LOW)
     {
       currentButtonStateAccumulator++;
     }
-    else // digitalRead(9) == LOW
+    else // digitalRead(BUTTON_PIN) == HIGH
     {
       currentButtonStateAccumulator--;
     }
@@ -28,32 +34,86 @@ void timerCallback()
     if(currentButtonStateAccumulator >= HIGH_BUTTON_STATE_ACCUMULATOR_VALUE)
     {
       currentButtonStateAccumulator = HIGH_BUTTON_STATE_ACCUMULATOR_VALUE;
-      debouncedButtonState = HIGH;
+      buttonPressed = true;
     }
     else if(currentButtonStateAccumulator <= LOW_BUTTON_STAT_ACCUMULATOR_VALUE)
     {
       currentButtonStateAccumulator = LOW_BUTTON_STAT_ACCUMULATOR_VALUE;
-      debouncedButtonState = LOW;
+      buttonPressed = false;
     }
 }
 
 void setup() 
 {                
   // initialize the digital pin as an output.
-  pinMode(13, OUTPUT); //LED on UNO R3  
-  pinMode(9, INPUT_PULLUP);
-  Serial.begin(9600);
-  Serial.println("Hello!");
+  pinMode(ONE_BOARD_LED_PIN, OUTPUT); // LED on UNO R3  
+  pinMode(LED_STRIP_PIN, OUTPUT); // MOSFET controlling the 12V LED strip.  
+  pinMode(HORN_PIN, OUTPUT); // MOSFET controlling the 12V horn.
+  pinMode(BUTTON_PIN, INPUT_PULLUP); // Start-Sequence/Reset button.
+  pinMode(DIALUP_SWITCH_PIN, INPUT_PULLUP); // Dialup length switch.
+  pinMode(RACE_SWITCH_PIN, INPUT_PULLUP); // Race length switch.
+  pinMode(FRONT_PANEL_LED_PIN, OUTPUT); // LED on the panel
+  // Serial.begin(9600);
+  // Serial.println("Hello!");
 
   // Intialize a 1ms timer for button debounce.
   Timer1.initialize(1000); // Set interval in microseconds (1000 µs = 1 ms)
   Timer1.attachInterrupt(timerCallback);
+
+  // Wait for the debouncer to stabilize:
+  delay(100);
+
+  // if(buttonPressed) digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
+  // else              digitalWrite(FRONT_PANEL_LED_PIN, LOW);
+
+  // nextStateIfResetIsRequested = &Idle_Flash_Off_Wait_for_Button_Release;
+
+  if(buttonPressed) {
+    nextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
+    digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
+  } else {
+     nextStateIfResetIsRequested = &Idle_Flash_Off_Wait_for_Button_Release;
+     digitalWrite(FRONT_PANEL_LED_PIN, LOW);
+  }
+
+  currentState = nextStateIfResetIsRequested;
 }
 
-// the loop routine runs over and over again forever:
+// Locals for loop():
+long currentMilis = 0;
+long nextMillis = 0;
+
+// The loop routine runs over and over again forever:
 void loop() 
 {
-  // Load the LED to reflect the button-state:
-  if(debouncedButtonState == HIGH) digitalWrite(13,  LOW);
-  else                             digitalWrite(13, HIGH);
+  currentMilis = millis();
+
+  // Check the switches (or whatever):
+  // (this happens every loop() call)
+  currentState->updateFunction();
+
+  // Presssing the button always induces an action, so we want to check
+  // it every time through the loop.
+  if(buttonPressed) {
+    currentState = currentState->nextStateWhenButtonIsPressed;
+    nextMillis = 0;
+    digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
+    digitalWrite(HORN_PIN, HORN_OFF);
+#ifdef DEBUG_RESET
+    digitalWrite(ONE_BOARD_LED_PIN, HIGH);
+#endif
+  }
+  else if(currentMilis >= nextMillis) {
+    // Set the LED strip:
+    if(currentState->ledOn) digitalWrite(LED_STRIP_PIN, LED_STRIP_ON);
+    else                    digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
+
+    // Set the Horn:
+    if(currentState->hornOn) digitalWrite(HORN_PIN, HORN_ON);
+    else                     digitalWrite(HORN_PIN, HORN_OFF);
+
+    // Set the next state:
+    nextMillis = currentMilis + currentState->delay_ms;
+    if(!buttonPressed) currentState = currentState->nextStateWhenButtonIsNotPressed;
+  };
 }
