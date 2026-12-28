@@ -61,7 +61,7 @@ void setup()
   Timer1.attachInterrupt(timerCallback);
 
   // Wait for the debouncer to stabilize:
-  delay(100);
+  delay(200);
 
   // if(buttonPressed) digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
   // else              digitalWrite(FRONT_PANEL_LED_PIN, LOW);
@@ -86,8 +86,8 @@ long nextMillis = 0;
 // The loop routine runs over and over again forever:
 void loop() 
 {
-  if(nextStateIfResetIsRequested == &Ide_Wait_for_Button_Release) digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
-  else                                                            digitalWrite(FRONT_PANEL_LED_PIN, LOW);
+  if(currentState == &Idle) digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
+  else                      digitalWrite(FRONT_PANEL_LED_PIN, LOW);
   
   currentMilis = millis();
 
@@ -102,9 +102,6 @@ void loop()
     nextMillis = 0;
     digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
     digitalWrite(HORN_PIN, HORN_OFF);
-#ifdef DEBUG_RESET
-    digitalWrite(ONE_BOARD_LED_PIN, HIGH);
-#endif
   }
   else if(currentMilis >= nextMillis) {
     // Set the LED strip:
