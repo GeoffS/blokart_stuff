@@ -53,8 +53,9 @@ void setup()
   pinMode(DIALUP_SWITCH_PIN, INPUT_PULLUP); // Dialup length switch.
   pinMode(RACE_SWITCH_PIN, INPUT_PULLUP); // Race length switch.
   pinMode(FRONT_PANEL_LED_PIN, OUTPUT); // LED on the panel
-  // Serial.begin(9600);
-  // Serial.println("Hello!");
+
+  Serial.begin(9600);
+  Serial.println("setup()");
 
   // Intialize a 1ms timer for button debounce.
   Timer1.initialize(1000); // Set interval in microseconds (1000 µs = 1 ms)
@@ -70,18 +71,27 @@ void setup()
 
   if(buttonPressed) {
     nextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
+    Serial.println("   Button pressed.");
     // digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
   } else {
      nextStateIfResetIsRequested = &Idle_Flash_Off_Wait_for_Button_Release;
+      Serial.println("   Button released.");
     //  digitalWrite(FRONT_PANEL_LED_PIN, LOW);
   }
+
+  Serial.print("   nextStateIfResetIsRequested = ");
+  Serial.println(nextStateIfResetIsRequested->name);
 
   currentState = nextStateIfResetIsRequested;
 
   // Blink the front-panel LED on startup:
+  delay(1000);
   digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
-  delay(200);
+  delay(300);
   digitalWrite(FRONT_PANEL_LED_PIN, LOW);
+  delay(1000);
+
+  Serial.println("setup() Exit.\n");
 }
 
 // Locals for loop():
@@ -91,6 +101,8 @@ long nextMillis = 0;
 // The loop routine runs over and over again forever:
 void loop() 
 {
+  // Serial.println("loop() Enter.");
+
   if(currentState == &Idle) digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
   else                      digitalWrite(FRONT_PANEL_LED_PIN, LOW);
   
@@ -106,7 +118,22 @@ void loop()
   // Presssing the button always induces an action, so we want to check
   // it every time through the loop.
   if(buttonPressed) {
+    Serial.println("\nloop() button procesing.");
+
+    Serial.print("   nextStateIfResetIsRequested = ");
+    Serial.println(nextStateIfResetIsRequested->name);
+
+    Serial.print("   currentState = ");
+    Serial.println(currentState->name);
+
+    Serial.print("   currentState->nextStateWhenButtonIsPressed = ");
+    Serial.println(currentState->nextStateWhenButtonIsPressed->name);
+
     currentState = currentState->nextStateWhenButtonIsPressed;
+    
+    Serial.print("   currentState = ");
+    Serial.println(currentState->name);
+
     nextMillis = 0; // No delay transition to next state.
     digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
     digitalWrite(HORN_PIN, HORN_OFF);
@@ -126,4 +153,6 @@ void loop()
     nextMillis = currentMilis + currentState->delay_ms;
     currentState = currentState->nextStateWhenButtonIsNotPressed;
   };
+
+  // Serial.println("loop() Exit.");
 }

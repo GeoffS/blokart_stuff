@@ -17,6 +17,7 @@ void checkSwitches(void);
 void handleReset(void);
 
 typedef struct State {
+  const char *name;
   struct State *nextStateWhenButtonIsPressed;
   struct State *nextStateWhenButtonIsNotPressed;
   long delay_ms;
