@@ -65,12 +65,10 @@ void setup()
   delay(200);
 
   if(buttonPressed) {
-    updateNextStateIfResetIsRequested(&Ide_Wait_for_Button_Release);
+    currentState = updateNextStateIfResetIsRequested(&Ide_Wait_for_Button_Release);
   } else {
-     updateNextStateIfResetIsRequested(&Idle_Flash_Off_Wait_for_Button_Release);
+     currentState = updateNextStateIfResetIsRequested(&Idle_Flash_Off_Wait_for_Button_Release);
   }
-
-  currentState = nextStateIfResetIsRequested;
 
   // Blink the front-panel LED on startup:
   digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
@@ -85,13 +83,8 @@ long nextMillis = 0;
 // The loop routine runs over and over again forever:
 void loop() 
 {
-  // Serial.println("loop() Enter.");
-
   if(currentState == &Idle) digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
   else                      digitalWrite(FRONT_PANEL_LED_PIN, LOW);
-  
-  if(nextStateIfResetIsRequested == &Ide_Wait_for_Button_Release) digitalWrite(ONE_BOARD_LED_PIN, HIGH);
-  else                                                            digitalWrite(ONE_BOARD_LED_PIN, LOW);
   
   currentMilis = millis();
 
@@ -105,17 +98,19 @@ void loop()
     currentState = currentState->nextStateWhenButtonIsPressed;
 
     nextMillis = 0; // No delay transition to next state.
+
+    // Just to be safe, turn off everything:
     digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
     digitalWrite(HORN_PIN, HORN_OFF);
     digitalWrite(ONE_BOARD_LED_PIN, LOW);
     digitalWrite(FRONT_PANEL_LED_PIN, LOW);
   }
   else if(currentMilis >= nextMillis) {
-    // Set the LED strip:
+    // Set the LED strip on/off:
     if(currentState->ledOn) digitalWrite(LED_STRIP_PIN, LED_STRIP_ON);
     else                    digitalWrite(LED_STRIP_PIN, LED_STRIP_OFF);
 
-    // Set the Horn:
+    // Set the Horn on/off:
     if(currentState->hornOn) digitalWrite(HORN_PIN, HORN_ON);
     else                     digitalWrite(HORN_PIN, HORN_OFF);
 

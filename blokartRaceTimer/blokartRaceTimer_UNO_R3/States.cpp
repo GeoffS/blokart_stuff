@@ -7,8 +7,10 @@
 #include "States.hpp"
 #include "Constants.hpp"
 
-// nextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
-State *nextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
+// This value is just used to during itnitialization of the State instances.
+// THe value in all the instances will be assigned 
+// when the updateNextStateIfResetIsRequested() function is called in setup()
+State *initialNextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
 
 void doNothing(void) {}
 
@@ -68,7 +70,7 @@ State Pre_Start_Delay_Wait_for_Button_Release = {
 };
 State Pre_Start_Delay = {
   .name = "Pre_Start_Delay",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_5_On,
   .delay_ms = 5000,
   .ledOn = false,
@@ -77,7 +79,7 @@ State Pre_Start_Delay = {
 };
 State Pre_Start_Horn_5_On = {
   .name = "Pre_Start_Horn_5_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_5_Off,
   .delay_ms = 300,
   .ledOn = false,
@@ -86,7 +88,7 @@ State Pre_Start_Horn_5_On = {
 };
 State Pre_Start_Horn_5_Off = {
   .name = "Pre_Start_Horn_5_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_4_On,
   .delay_ms = 700,
   .ledOn = false,
@@ -95,7 +97,7 @@ State Pre_Start_Horn_5_Off = {
 };
 State Pre_Start_Horn_4_On = {
   .name = "Pre_Start_Horn_4_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_4_Off,
   .delay_ms = 300,
   .ledOn = false,
@@ -104,7 +106,7 @@ State Pre_Start_Horn_4_On = {
 };
 State Pre_Start_Horn_4_Off = {
   .name = "Pre_Start_Horn_4_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_3_On,
   .delay_ms = 700,
   .ledOn = false,
@@ -113,7 +115,7 @@ State Pre_Start_Horn_4_Off = {
 };
 State Pre_Start_Horn_3_On = {
   .name = "Pre_Start_Horn_3_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_3_Off,
   .delay_ms = 300,
   .ledOn = false,
@@ -122,7 +124,7 @@ State Pre_Start_Horn_3_On = {
 };
 State Pre_Start_Horn_3_Off = {
   .name = "Pre_Start_Horn_3_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_2_On,
   .delay_ms = 700,
   .ledOn = false,
@@ -131,7 +133,7 @@ State Pre_Start_Horn_3_Off = {
 };
 State Pre_Start_Horn_2_On = {
   .name = "Pre_Start_Horn_2_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_2_Off,
   .delay_ms = 300,
   .ledOn = false,
@@ -140,7 +142,7 @@ State Pre_Start_Horn_2_On = {
 };
 State Pre_Start_Horn_2_Off = {
   .name = "Pre_Start_Horn_2_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_1_On,
   .delay_ms = 700,
   .ledOn = false,
@@ -149,7 +151,7 @@ State Pre_Start_Horn_2_Off = {
 };
 State Pre_Start_Horn_1_On = {
   .name = "Pre_Start_Horn_1_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Pre_Start_Horn_1_Off,
   .delay_ms = 300,
   .ledOn = false,
@@ -158,7 +160,7 @@ State Pre_Start_Horn_1_On = {
 };
 State Pre_Start_Horn_1_Off = {
   .name = "Pre_Start_Horn_1_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Sequence_Horn_On,
   .delay_ms = 700,
   .ledOn = false,
@@ -167,7 +169,7 @@ State Pre_Start_Horn_1_Off = {
 };
 State Start_Sequence_Horn_On = {
   .name = "Start_Sequence_Horn_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Sequence_Horn_Off,
   .delay_ms = 1000,
   .ledOn = false,
@@ -176,7 +178,7 @@ State Start_Sequence_Horn_On = {
 };
 State Start_Sequence_Horn_Off = {
   .name = "Start_Sequence_Horn_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &One_Minute_Horn_On,
   .delay_ms = 59000,
   .ledOn = false,
@@ -185,7 +187,7 @@ State Start_Sequence_Horn_Off = {
 };
 State One_Minute_Horn_On = {
   .name = "One_Minute_Horn_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &One_Minute_Horn_Off,
   .delay_ms = 1000,
   .ledOn = false,
@@ -194,7 +196,7 @@ State One_Minute_Horn_On = {
 };
 State One_Minute_Horn_Off = {
   .name = "One_Minute_Horn_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Thirty_Second_Horn_On,
   .delay_ms = 29000,
   .ledOn = false,
@@ -203,7 +205,7 @@ State One_Minute_Horn_Off = {
 };
 State Thirty_Second_Horn_On = {
   .name = "Thirty_Second_Horn_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Thirty_Second_Horn_Off,
   .delay_ms = 1000,
   .ledOn = false,
@@ -212,7 +214,7 @@ State Thirty_Second_Horn_On = {
 };
 State Thirty_Second_Horn_Off = {
   .name = "Thirty_Second_Horn_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_5_On,
   .delay_ms = 24000,
   .ledOn = false,
@@ -221,7 +223,7 @@ State Thirty_Second_Horn_Off = {
 };
 State Start_Horn_5_On = {
   .name = "Start_Horn_5_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_5_Off,
   .delay_ms = 500,
   .ledOn = false,
@@ -230,7 +232,7 @@ State Start_Horn_5_On = {
 };
 State Start_Horn_5_Off = {
   .name = "Start_Horn_5_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_4_On,
   .delay_ms = 500,
   .ledOn = false,
@@ -239,7 +241,7 @@ State Start_Horn_5_Off = {
 };
 State Start_Horn_4_On = {
   .name = "Start_Horn_4_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_4_Off,
   .delay_ms = 500,
   .ledOn = false,
@@ -248,7 +250,7 @@ State Start_Horn_4_On = {
 };
 State Start_Horn_4_Off = {
   .name = "Start_Horn_4_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_3_On,
   .delay_ms = 500,
   .ledOn = false,
@@ -257,7 +259,7 @@ State Start_Horn_4_Off = {
 };
 State Start_Horn_3_On = {
   .name = "Start_Horn_3_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_3_Off,
   .delay_ms = 500,
   .ledOn = false,
@@ -266,7 +268,7 @@ State Start_Horn_3_On = {
 };
 State Start_Horn_3_Off = {
   .name = "Start_Horn_3_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_2_On,
   .delay_ms = 500,
   .ledOn = false,
@@ -275,7 +277,7 @@ State Start_Horn_3_Off = {
 };
 State Start_Horn_2_On = {
   .name = "Start_Horn_2_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_2_Off,
   .delay_ms = 500,
   .ledOn = false,
@@ -284,7 +286,7 @@ State Start_Horn_2_On = {
 };
 State Start_Horn_2_Off = {
   .name = "Start_Horn_2_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_1_On,
   .delay_ms = 500,
   .ledOn = false,
@@ -293,7 +295,7 @@ State Start_Horn_2_Off = {
 };
 State Start_Horn_1_On = {
   .name = "Start_Horn_1_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_1_Off,
   .delay_ms = 500,
   .ledOn = false,
@@ -302,7 +304,7 @@ State Start_Horn_1_On = {
 };
 State Start_Horn_1_Off = {
   .name = "Start_Horn_1_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_On,
   .delay_ms = 500,
   .ledOn = false,
@@ -311,7 +313,7 @@ State Start_Horn_1_Off = {
 };
 State Start_Horn_On = {
   .name = "Start_Horn_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Start_Horn_Off,
   .delay_ms = 1000,
   .ledOn = false,
@@ -320,7 +322,7 @@ State Start_Horn_On = {
 };
 State Start_Horn_Off = {
   .name = "Start_Horn_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Race_End_Horn_On,
   .delay_ms = 479000,
   .ledOn = false,
@@ -329,7 +331,7 @@ State Start_Horn_Off = {
 };
 State Race_End_Horn_On = {
   .name = "Race_End_Horn_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Race_End_Horn_Off,
   .delay_ms = 2000,
   .ledOn = false,
@@ -338,7 +340,7 @@ State Race_End_Horn_On = {
 };
 State Race_End_Horn_Off = {
   .name = "Race_End_Horn_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Post_Race_LEDs_On,
   .delay_ms = 0,
   .ledOn = false,
@@ -347,7 +349,7 @@ State Race_End_Horn_Off = {
 };
 State Post_Race_LEDs_On = {
   .name = "Post_Race_LEDs_On",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Post_Race_LEDs_Off,
   .delay_ms = 100,
   .ledOn = true,
@@ -356,7 +358,7 @@ State Post_Race_LEDs_On = {
 };
 State Post_Race_LEDs_Off = {
   .name = "Post_Race_LEDs_Off",
-  .nextStateWhenButtonIsPressed = nextStateIfResetIsRequested,
+  .nextStateWhenButtonIsPressed = initialNextStateIfResetIsRequested,
   .nextStateWhenButtonIsNotPressed = &Post_Race_LEDs_On,
   .delay_ms = 500,
   .ledOn = false,
@@ -364,8 +366,8 @@ State Post_Race_LEDs_Off = {
   .updateFunction = doNothing
 };
 
-void updateNextStateIfResetIsRequested(State *state) {
-  nextStateIfResetIsRequested = state;
+State* updateNextStateIfResetIsRequested(State *state) {
+  // initialNextStateIfResetIsRequested = state;
   Pre_Start_Delay.nextStateWhenButtonIsPressed = state;
   Pre_Start_Horn_5_On.nextStateWhenButtonIsPressed = state;
   Pre_Start_Horn_5_Off.nextStateWhenButtonIsPressed = state;
@@ -399,6 +401,7 @@ void updateNextStateIfResetIsRequested(State *state) {
   Race_End_Horn_Off.nextStateWhenButtonIsPressed = state;
   Post_Race_LEDs_On.nextStateWhenButtonIsPressed = state;
   Post_Race_LEDs_Off.nextStateWhenButtonIsPressed = state;
+  return state;
 }
 
 void setOneMinuteDialup(void) {
