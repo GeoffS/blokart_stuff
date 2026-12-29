@@ -73,11 +73,9 @@ void setup()
   currentState = nextStateIfResetIsRequested;
 
   // Blink the front-panel LED on startup:
-  delay(1000);
   digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
   delay(300);
   digitalWrite(FRONT_PANEL_LED_PIN, LOW);
-  delay(1000);
 }
 
 // Locals for loop():
