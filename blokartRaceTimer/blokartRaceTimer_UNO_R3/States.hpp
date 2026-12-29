@@ -26,6 +26,8 @@ typedef struct State {
   void (*updateFunction)(void);
 } State;
 
+void updateNextStateIfResetIsRequested(State *state);
+
 extern State *nextStateIfResetIsRequested;
 
 extern State Ide_Wait_for_Button_Release;

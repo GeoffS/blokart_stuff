@@ -364,6 +364,43 @@ State Post_Race_LEDs_Off = {
   .updateFunction = doNothing
 };
 
+void updateNextStateIfResetIsRequested(State *state) {
+  nextStateIfResetIsRequested = state;
+  Pre_Start_Delay.nextStateWhenButtonIsPressed = state;
+  Pre_Start_Horn_5_On.nextStateWhenButtonIsPressed = state;
+  Pre_Start_Horn_5_Off.nextStateWhenButtonIsPressed = state;
+  Pre_Start_Horn_4_On.nextStateWhenButtonIsPressed = state;
+  Pre_Start_Horn_4_Off.nextStateWhenButtonIsPressed = state;
+  Pre_Start_Horn_3_On.nextStateWhenButtonIsPressed = state;
+  Pre_Start_Horn_3_Off.nextStateWhenButtonIsPressed = state;
+  Pre_Start_Horn_2_On.nextStateWhenButtonIsPressed = state;
+  Pre_Start_Horn_2_Off.nextStateWhenButtonIsPressed = state;
+  Pre_Start_Horn_1_On.nextStateWhenButtonIsPressed = state;
+  Pre_Start_Horn_1_Off.nextStateWhenButtonIsPressed = state;
+  Start_Sequence_Horn_On.nextStateWhenButtonIsPressed = state;
+  Start_Sequence_Horn_Off.nextStateWhenButtonIsPressed = state;
+  One_Minute_Horn_On.nextStateWhenButtonIsPressed = state;
+  One_Minute_Horn_Off.nextStateWhenButtonIsPressed = state;
+  Thirty_Second_Horn_On.nextStateWhenButtonIsPressed = state;
+  Thirty_Second_Horn_Off.nextStateWhenButtonIsPressed = state;
+  Start_Horn_5_On.nextStateWhenButtonIsPressed = state;
+  Start_Horn_5_Off.nextStateWhenButtonIsPressed = state;
+  Start_Horn_4_On.nextStateWhenButtonIsPressed = state;
+  Start_Horn_4_Off.nextStateWhenButtonIsPressed = state;
+  Start_Horn_3_On.nextStateWhenButtonIsPressed = state;
+  Start_Horn_3_Off.nextStateWhenButtonIsPressed = state;
+  Start_Horn_2_On.nextStateWhenButtonIsPressed = state;
+  Start_Horn_2_Off.nextStateWhenButtonIsPressed = state;
+  Start_Horn_1_On.nextStateWhenButtonIsPressed = state;
+  Start_Horn_1_Off.nextStateWhenButtonIsPressed = state;
+  Start_Horn_On.nextStateWhenButtonIsPressed = state;
+  Start_Horn_Off.nextStateWhenButtonIsPressed = state;
+  Race_End_Horn_On.nextStateWhenButtonIsPressed = state;
+  Race_End_Horn_Off.nextStateWhenButtonIsPressed = state;
+  Post_Race_LEDs_On.nextStateWhenButtonIsPressed = state;
+  Post_Race_LEDs_Off.nextStateWhenButtonIsPressed = state;
+}
+
 void setOneMinuteDialup(void) {
   Start_Sequence_Horn_Off.delay_ms = 30000 - Start_Sequence_Horn_On.delay_ms;
   Start_Sequence_Horn_Off.nextStateWhenButtonIsNotPressed = &Thirty_Second_Horn_On;

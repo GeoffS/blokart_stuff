@@ -70,11 +70,11 @@ void setup()
   // nextStateIfResetIsRequested = &Idle_Flash_Off_Wait_for_Button_Release;
 
   if(buttonPressed) {
-    nextStateIfResetIsRequested = &Ide_Wait_for_Button_Release;
+    updateNextStateIfResetIsRequested(&Ide_Wait_for_Button_Release);
     Serial.println("   Button pressed.");
     // digitalWrite(FRONT_PANEL_LED_PIN, HIGH);
   } else {
-     nextStateIfResetIsRequested = &Idle_Flash_Off_Wait_for_Button_Release;
+     updateNextStateIfResetIsRequested(&Idle_Flash_Off_Wait_for_Button_Release);
       Serial.println("   Button released.");
     //  digitalWrite(FRONT_PANEL_LED_PIN, LOW);
   }
